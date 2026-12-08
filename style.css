@@ -1,0 +1,97 @@
+/* Kanvas Dot-Grid Halus dengan Kontras Lembut agar Kartu Putih Menonjol */
+.bg-wire-canvas {
+    background-color: #F8FAFC;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(11, 78, 162, 0.06) 0%, transparent 48%),
+        radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    background-position: 0 0, 0 0;
+}
+
+/* Gunakan overflow-x: clip agar position: sticky pada header tetap bekerja */
+body {
+    overflow-x: clip;
+}
+
+/* Bingkai Layar POS Fleffy */
+.app-frame {
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
+}
+
+.app-frame:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -16px rgba(11, 78, 162, 0.16), 0 4px 12px -2px rgba(11, 78, 162, 0.06);
+    border-color: rgba(11, 78, 162, 0.45);
+}
+
+.app-frame--critical {
+    box-shadow: 0 14px 34px -12px rgba(11, 78, 162, 0.14), 0 2px 8px -1px rgba(11, 78, 162, 0.06);
+}
+
+/* Kartu Narasi SOP & Kontrol Keuangan di Sisi Kanan */
+.sop-card {
+    box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.06);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sop-card:hover {
+    border-color: rgba(11, 78, 162, 0.28);
+    box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.09);
+}
+
+/* Kartu Dokumen Samping Terintegrasi */
+.doc-artifact {
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Animasi Kemunculan Bertahap tanpa Menggeser Koordinat Vertikal SVG */
+.reveal-item {
+    opacity: 0;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+}
+
+/* Garis SVG Tergambar Bertahap Saat Discroll */
+.wire-stroke {
+    transition: stroke-dashoffset 0.15s linear;
+}
+
+/* Animasi Titik Aliran Barang & Transaksi */
+.flow-pulse {
+    filter: drop-shadow(0 0 5px rgba(11, 78, 162, 0.55));
+}
+
+/* Sembunyikan elemen img jika src masih kosong agar placeholder slot foto tampil bersih */
+.slot-photo[src=""],
+.slot-photo:not([src]) {
+    display: none;
+}
+
+/* Scrollbar halus di dalam modal */
+.modal-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.45);
+    border-radius: 9999px;
+}
+
+/* Hormati Pengaturan Reduce Motion Pengguna */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+        opacity: 1 !important;
+        transition: none !important;
+    }
+    .app-frame, .sop-card, .doc-artifact {
+        transition: none !important;
+    }
+    .flow-pulse {
+        display: none !important;
+    }
+}

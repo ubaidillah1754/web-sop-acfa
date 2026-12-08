@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACFA Treatment Co — Alur Bisnis &amp; Kontrol POS Fleffy</title>
+
+    <!-- Satu Keluarga Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 + Konfigurasi & Custom Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-wire-canvas text-brand-dark font-sans antialiased selection:bg-brand-blue/15 selection:text-brand-blue min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- NAVIGASI FLOATING MINIMALIS                                           -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-4 z-30 px-4 sm:px-6 pointer-events-none">
+        <div
+            class="max-w-6xl mx-auto rounded-full border border-slate-200/90 bg-white/90 backdrop-blur-md px-5 py-2 shadow-sm pointer-events-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <span
+                    class="w-9 h-9 rounded-full overflow-hidden border border-slate-200/90 bg-white flex items-center justify-center shrink-0">
+                    <img src="assets/logo-acfa.jpg" alt="Logo ACFA Treatment"
+                        class="w-full h-full object-contain scale-125">
+                </span>
+                <span class="font-semibold text-sm tracking-tight text-brand-dark">ACFA<span
+                        class="font-normal text-slate-500">Treatment.</span></span>
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-7 text-xs font-medium text-slate-600">
+                <a href="#kanvas-alur" class="text-brand-blue font-semibold">Alur Operasional &amp; Keuangan</a>
+                <a href="#ringkasan-fondasi" class="hover:text-brand-blue transition">Fondasi Sistem</a>
+            </nav>
+
+            <span
+                class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 bg-slate-100/90 px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                SOP Terpadu &bull; POS Fleffy
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-28">
+
+        <!-- ================================================================= -->
+        <!-- HEADER PENGANTAR + PETA RINGKAS 6 TAHAP (DESKTOP)                  -->
+        <!-- ================================================================= -->
+        <section class="max-w-4xl mx-auto text-center space-y-5 mb-14 sm:mb-20 reveal-item">
+            <div
+                class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200/90 px-3.5 py-1 text-xs font-medium text-brand-blue shadow-sm">
+                <span>Peta Alur Kerja</span>
+                <span class="text-slate-300">&bull;</span>
+                <span>Sistem POS Fleffy</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-[42px] font-bold tracking-tight text-brand-dark leading-[1.15]">
+                Satu Alur Terpadu.<br>
+                <span class="text-brand-blue">Fisik Barang &amp; Keuangan Terkunci.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-[15px] text-brand-muted leading-relaxed">
+                Menelusuri perjalanan setiap pasang item dari meja penerimaan hingga laporan laba bersih—lengkap dengan
+                arsip bukti kerja dan kontrol kas di setiap persimpangan.
+            </p>
+
+            <!-- Bar Navigasi Cepat 6 Tahap (Tampil rapi di Desktop/Tablet) -->
+            <div class="hidden md:grid grid-cols-6 gap-2.5 pt-4 text-left">
+                <a href="#stage-01"
+                    class="group rounded-xl bg-white border border-slate-200/90 hover:border-brand-blue/50 px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">01 &bull; FRONT DESK</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Inbound
+                        &amp; E-Nota</span>
+                </a>
+                <a href="#stage-02"
+                    class="group rounded-xl bg-white border border-slate-200/90 hover:border-brand-blue/50 px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">02 &bull; SORTIR</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Tagging
+                        &amp; Rak</span>
+                </a>
+                <a href="#stage-03"
+                    class="group rounded-xl bg-white border border-slate-200/90 hover:border-brand-blue/50 px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">03 &bull; SHOE TECH</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Scan
+                        &amp; Treatment</span>
+                </a>
+                <a href="#stage-04"
+                    class="group rounded-xl bg-brand-blueSoft/70 border border-brand-blue/30 hover:border-brand-blue px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">04 &bull; TITIK KRITIS</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Gerbang
+                        QC</span>
+                </a>
+                <a href="#stage-05"
+                    class="group rounded-xl bg-brand-blueSoft/70 border border-brand-blue/30 hover:border-brand-blue px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">05 &bull; TITIK KRITIS</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Pelunasan
+                        Kasir</span>
+                </a>
+                <a href="#stage-06"
+                    class="group rounded-xl bg-white border border-slate-200/90 hover:border-brand-blue/50 px-3 py-2.5 shadow-sm transition">
+                    <span class="block text-[10px] font-bold text-brand-blue">06 &bull; FINANCE</span>
+                    <span
+                        class="block text-xs font-semibold text-brand-dark group-hover:text-brand-blue truncate mt-0.5">Setoran
+                        4x &amp; Laba</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- KANVAS UTAMA WIREFLOW VERTIKAL                                    -->
+        <!-- Padding kiri ekstra di desktop untuk jalur khusus loop Re-treatment -->
+        <!-- ================================================================= -->
+        <section id="kanvas-alur" class="relative lg:pl-16">
+
+            <!-- LAYER SVG KONEKTOR VERTIKAL, CABANG QC & HUBUNGAN KE KARTU SOP (DESKTOP) -->
+            <svg id="wireflow-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
+                aria-hidden="true">
+                <defs>
+                    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                        orient="auto-start-reverse">
+                        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#0B4EA2" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </marker>
+                    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                        orient="auto-start-reverse">
+                        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#059669" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </marker>
+                    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                        orient="auto-start-reverse">
+                        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#E11D48" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </marker>
+                </defs>
+                <!-- Garis latar tipis statis (guide) -->
+                <g id="svg-guide-layer"></g>
+                <!-- Garis aktif yang tergambar saat scroll -->
+                <g id="svg-active-layer"></g>
+                <!-- Label pill bersih di atas/samping garis -->
+                <g id="svg-labels-layer"></g>
+                <!-- Titik kecil bergerak menyusuri alur -->
+                <circle id="flow-token" r="4.5" fill="#0B4EA2" class="flow-pulse" opacity="0"></circle>
+            </svg>
+
+            <!-- SUSUNAN VERTIKAL 6 TAHAP -->
+            <div class="relative z-10 space-y-12 lg:space-y-20">
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 01: INBOUND, 7 FOTO BEFORE & E-NOTA                 -->
+                <!-- ========================================================= -->
+                <div id="stage-01"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 01 -->
+                    <div class="lg:col-span-6">
+                        <article id="node-01" data-step="01"
+                            class="app-frame group cursor-pointer rounded-2xl bg-white border border-slate-200/90 overflow-hidden">
+                            <div
+                                class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200/80">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-brand-blue text-white text-[10px] font-bold">01</span>
+                                    <span class="text-xs font-semibold text-brand-dark">Foto Tahap 01 &mdash; Inbound
+                                        &amp; E-Nota</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-brand-blue group-hover:underline">Lihat detail
+                                    &rarr;</span>
+                            </div>
+
+                            <!-- Slot Foto 01: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-slate-200 bg-white/80 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 01</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Input Order POS Fleffy &amp; 7 Foto
+                                        Before</span>
+                                </div>
+                                <img src="assets/foto-1.jpeg" alt="Foto Tahap 01 - Inbound & E-Nota"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-01"
+                            class="sop-card rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Tahap 01</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Admin / Front Desk</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-slate-400">Meja Penerimaan</span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Penerimaan Barang, Diagnosa &amp; E-Nota
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Admin memeriksa material serta kerusakan bawaan, lalu menginput detail pelanggan ke
+                                    aplikasi POS Fleffy agar tidak ada data yang mengandalkan ingatan.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan:</span> Wajib
+                                    menerbitkan nomor E-Nota resmi. Nominal harga, DP/Lunas, dan metode bayar (Tunai,
+                                    QRIS, Transfer) langsung terkunci. Dilarang memberi nota kosong.
+                                </p>
+                            </div>
+
+                            <div id="doc-01"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Arsip E-Nota &amp; Foto
+                                        Before</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        Format <span class="text-slate-700 font-medium">ATV00125_BEFORE_01</span>
+                                        (depan, samping, belakang, atas, outsole, defect) terikat langsung ke ID nota.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 02: TAGGING BARCODE & SORTIR OUTLET                 -->
+                <!-- ========================================================= -->
+                <div id="stage-02"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 02 -->
+                    <div class="lg:col-span-6">
+                        <article id="node-02" data-step="02"
+                            class="app-frame group cursor-pointer rounded-2xl bg-white border border-slate-200/90 overflow-hidden">
+                            <div
+                                class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200/80">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-brand-blue text-white text-[10px] font-bold">02</span>
+                                    <span class="text-xs font-semibold text-brand-dark">Foto Tahap 02 &mdash; Tagging
+                                        &amp; Sortir Outlet</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-brand-blue group-hover:underline">Lihat detail
+                                    &rarr;</span>
+                            </div>
+
+                            <!-- Slot Foto 02: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-slate-200 bg-white/80 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 02</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Tagging &amp; Pemisahan Rak
+                                        Outlet</span>
+                                </div>
+                                <img src="assets/foto-2.jpeg" alt="Foto Tahap 02 - Tagging & Sortir Outlet"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-02"
+                            class="sop-card rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Tahap 02</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Admin &amp; Teknisi</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-slate-400">Area Sortir Outlet</span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Tagging &amp; Pemisahan Area Outlet
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Tali sepatu dilepas dan disimpan aman. Setiap pasang dipasangi tag nomor nota serta
+                                    dipisahkan berdasarkan keranjang dan rak tiap outlet agar tidak tertukar.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan:</span> Satu nota
+                                    berlaku untuk satu ID transaksi di POS. Karyawan dilarang menghapus data transaksi
+                                    salah input tanpa jejak audit dan arahan PIC.
+                                </p>
+                            </div>
+
+                            <div id="doc-02"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Tag Fisik &amp; Keranjang
+                                        Terpisah</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        Identitas outlet terpisah ketat sejak meja penerimaan
+                                        hingga rak pengering.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 03: SCAN TEKNISI & WORKSHOP TREATMENT               -->
+                <!-- ========================================================= -->
+                <div id="stage-03"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 03 -->
+                    <div class="lg:col-span-6">
+                        <article id="node-03" data-step="03"
+                            class="app-frame group cursor-pointer rounded-2xl bg-white border border-slate-200/90 overflow-hidden">
+                            <div
+                                class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200/80">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-brand-blue text-white text-[10px] font-bold">03</span>
+                                    <span class="text-xs font-semibold text-brand-dark">Foto Tahap 03 &mdash; Scan &amp;
+                                        Workshop Treatment</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-brand-blue group-hover:underline">Lihat detail
+                                    &rarr;</span>
+                            </div>
+
+                            <!-- Slot Foto 03: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-slate-200 bg-white/80 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 03</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Verifikasi Teknisi, Chemical ACFA Labs
+                                        &amp;
+                                        Proses Treatment</span>
+                                </div>
+                                <img src="assets/foto-3.jpeg" alt="Foto Tahap 03 - Scan & Workshop Treatment"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-03"
+                            class="sop-card rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Tahap 03</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Shoe Tech / Teknisi</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-slate-400">Meja Workshop</span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Verifikasi &amp; Eksekusi Treatment
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Teknisi mencocokkan nomor nota dengan Foto Before sebelum menyentuh barang.
+                                    Pengerjaan dilakukan sesuai tingkat kompetensi dan jenis material.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan &amp; HPP:</span>
+                                    Pemakaian chemical produksi ACFA Labs terukur sesuai resep material sehingga biaya
+                                    variabel per pasang tetap efisien dan terkendali.
+                                </p>
+                            </div>
+
+                            <div id="doc-03"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Foto Process &amp;
+                                        Protokol [ISSUE]</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        Dokumentasi wajib untuk Reglue, Recolour, dan Jahit. Jika kondisi berbeda dari
+                                        nota, teknisi kirim <span class="text-slate-700 font-medium">[ISSUE]</span> ke
+                                        PIC.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 04: QUALITY CONTROL GATE (TITIK KRITIS)             -->
+                <!-- ========================================================= -->
+                <div id="stage-04"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 04 (Highlight Titik Kritis) -->
+                    <div class="lg:col-span-6">
+                        <article id="node-04" data-step="04"
+                            class="app-frame app-frame--critical group cursor-pointer rounded-2xl bg-white border-2 border-brand-blue/40 overflow-hidden">
+                            <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-blue text-white">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white text-brand-blue text-[10px] font-bold">04</span>
+                                    <span class="text-xs font-semibold">Foto Tahap 04 &mdash; Gerbang Quality Control
+                                        (QC)</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold">Titik
+                                    Kritis</span>
+                            </div>
+
+                            <!-- Slot Foto 04: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-brand-blue/25 bg-white/85 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 04 (Titik
+                                        Kritis)</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Checklist 8 Poin QC &amp; Foto
+                                        After</span>
+                                </div>
+                                <img src="assets/foto-4.jpeg" alt="Foto Tahap 04 - Gerbang Quality Control"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-04"
+                            class="sop-card rounded-2xl bg-white border-2 border-brand-blue/20 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Titik Kritis 04</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>PIC / Senior QC</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700">
+                                    Gerbang Kualitas
+                                </span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Gerbang Quality Control &amp; Foto After
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Audit 8 poin checklist QC: kebersihan outsole, kerapian lem/jahitan, pemasangan
+                                    tali, hingga perbandingan langsung antara Foto Before dan Foto After.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan:</span> Mencegah biaya
+                                    komplain dan refund pelanggan. Jika belum lolos standar, barang dikembalikan ke
+                                    Tahap 03 dan dicatat terpisah sebagai KPI teknisi.
+                                </p>
+                            </div>
+
+                            <div id="doc-04"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Foto After Wajib</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        <span class="text-slate-700 font-medium">ATV00125_AFTER_01</span> wajib diunggah
+                                        sebelum status berubah menjadi Selesai.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 05: FINISHED GOODS & PELUNASAN KASIR (TITIK KRITIS) -->
+                <!-- ========================================================= -->
+                <div id="stage-05"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 05 (Highlight Titik Kritis) -->
+                    <div class="lg:col-span-6">
+                        <article id="node-05" data-step="05"
+                            class="app-frame app-frame--critical group cursor-pointer rounded-2xl bg-white border-2 border-brand-blue/40 overflow-hidden">
+                            <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-blue text-white">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white text-brand-blue text-[10px] font-bold">05</span>
+                                    <span class="text-xs font-semibold">Foto Tahap 05 &mdash; Finished Goods &amp;
+                                        Pelunasan</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold">Titik
+                                    Kritis</span>
+                            </div>
+
+                            <!-- Slot Foto 05: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-brand-blue/25 bg-white/85 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 05 (Titik
+                                        Kritis)</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Packaging, Follow-Up WA &amp;
+                                        Pelunasan Kasir</span>
+                                </div>
+                                <img src="assets/foto-5.jpeg" alt="Foto Tahap 05 - Finished Goods & Pelunasan Kasir"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-05"
+                            class="sop-card rounded-2xl bg-white border-2 border-brand-blue/20 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Titik Kritis 05</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Admin &amp; Helper</span>
+                                </div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-brand-blueSoft border border-brand-blue/20 text-[10px] font-semibold text-brand-blue">
+                                    Gerbang Kasir
+                                </span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Packaging, Follow-Up WA &amp; Pelunasan
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Sepatu dikemas lengkap dengan parfum dan silica gel, lalu Admin menghubungi
+                                    pelanggan berdasarkan data status Selesai di POS Fleffy.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan:</span> Barang dilarang
+                                    diserahkan sebelum status tagihan terverifikasi <span
+                                        class="font-semibold text-brand-dark">Lunas</span> di POS. Untuk pengiriman COD,
+                                    kurir Helper wajib menyetor uang dan bukti serah terima.
+                                </p>
+                            </div>
+
+                            <div id="doc-05"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Verifikasi Lunas &amp;
+                                        Bukti Serah Terima</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        Bukti transfer/QRIS &amp; serah terima kurir COD wajib tercatat sebelum item
+                                        keluar rak.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- TAHAP 06: SETORAN 4X SEHARI, HANDOVER & CLOSING LABA      -->
+                <!-- ========================================================= -->
+                <div id="stage-06"
+                    class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center reveal-item">
+
+                    <!-- Kolom Kiri: Slot Foto Tahap 06 -->
+                    <div class="lg:col-span-6">
+                        <article id="node-06" data-step="06"
+                            class="app-frame group cursor-pointer rounded-2xl bg-white border border-slate-200/90 overflow-hidden">
+                            <div
+                                class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border-b border-slate-200/80">
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-brand-blue text-white text-[10px] font-bold">06</span>
+                                    <span class="text-xs font-semibold text-brand-dark">Foto Tahap 06 &mdash; Setoran 4x
+                                        &amp; Ringkasan Laba</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-brand-blue group-hover:underline">Lihat detail
+                                    &rarr;</span>
+                            </div>
+
+                            <!-- Slot Foto 06: Ganti atribut src="" dengan path foto Anda -->
+                            <div
+                                class="relative aspect-[4/3] bg-slate-50 flex items-center justify-center overflow-hidden p-4">
+                                <div
+                                    class="w-full h-full rounded-xl border-2 border-dashed border-slate-200 bg-white/80 flex flex-col items-center justify-center text-center px-6">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-brand-blueSoft text-brand-blue flex items-center justify-center mb-2.5">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-brand-dark">Slot Foto Tahap 06</span>
+                                    <span class="text-[11px] text-slate-400 mt-1">Rekap Kas Shift, Setoran 2x &amp;
+                                        Laporan Laba</span>
+                                </div>
+                                <img src="assets/foto-6.jpeg" alt="Foto Tahap 06 - Setoran 4x & Laporan Laba"
+                                    class="slot-photo absolute inset-0 w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu SOP, Kontrol Keuangan & Dokumen -->
+                    <div class="lg:col-span-6">
+                        <div id="card-06"
+                            class="sop-card rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-brand-blue">
+                                    <span>Tahap 06</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Admin Finance &amp; PIC</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-slate-400">Rekonsiliasi &amp; Closing</span>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h2 class="text-lg sm:text-xl font-bold text-brand-dark leading-snug">
+                                    Setoran 2x Sehari, Handover &amp; Laporan Laba
+                                </h2>
+                                <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                                    Pergantian shift dilakukan 5–10 menit sebelum pulang dengan memeriksa fisik barang
+                                    pending di rak bersama penerima shift berikutnya.
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <span class="font-semibold text-brand-blue">Kontrol Keuangan:</span> Kasir menyetor
+                                    dana <span class="font-semibold text-brand-dark">2 kali sehari</span> (termasuk saat
+                                    operan shift &amp; 10 menit sebelum closing). Admin Finance mencocokkan fisik laci
+                                    dengan mutasi QRIS/bank.
+                                </p>
+                            </div>
+
+                            <div id="doc-06"
+                                class="doc-artifact rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-white border border-slate-200/90 text-brand-blue flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-semibold text-brand-dark">Laporan Shift &amp; Bukti
+                                        Setoran</span>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                                        Form Informasi Shift bertanda tangan 2 admin + bukti setor 2x sehari diaudit
+                                        Admin Finance.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION RINGKAS: TIGA PILAR SISTEM TERPADU                        -->
+        <!-- ================================================================= -->
+        <section id="ringkasan-fondasi"
+            class="scroll-mt-24 mt-24 sm:mt-32 pt-14 border-t border-slate-200/90 reveal-item">
+            <div class="max-w-2xl mb-10">
+                <p class="text-xs font-semibold text-brand-blue mb-2">Arsitektur Terintegrasi</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">
+                    Mengapa Alur Operasional &amp; Keuangan Selalu Sinkron
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-brand-blueSoft text-brand-blue flex items-center justify-center font-bold text-xs">
+                        01
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark">Pemisahan Kewenangan Ketat</h3>
+                    <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                        Pencatat order (Admin), eksekutor teknis (Shoe Tech), pengelola stok bahan (Gudang), dan
+                        pemeriksa pembukuan (Finance) memiliki batas akses terpisah agar tidak terjadi manipulasi data
+                        maupun selisih kas.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-brand-blueSoft text-brand-blue flex items-center justify-center font-bold text-xs">
+                        02
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark">Ekosistem Hulu–Hilir Mandiri</h3>
+                    <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                        Didukung suplai chemical internal <span class="text-brand-dark font-medium">ACFA Labs</span> dan
+                        peralatan standar <span class="text-brand-dark font-medium">ACFA Machina</span> sehingga takaran
+                        bahan, kualitas hasil, dan HPP per pasang selalu terukur.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-brand-blueSoft text-brand-blue flex items-center justify-center font-bold text-xs">
+                        03
+                    </div>
+                    <h3 class="text-sm font-bold text-brand-dark">Prinsip Kerja KESATRIA</h3>
+                    <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                        Tidak ada pekerjaan yang dianggap selesai bila belum tercatat, terdokumentasi foto, dan
+                        diserahterimakan dengan jelas melalui laporan harian maupun protokol <span
+                            class="text-brand-dark font-medium">[ISSUE]</span>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Bersih -->
+    <footer class="border-t border-slate-200/80 bg-white/85">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <span>ACFA Treatment Co &bull; PT. HC Integrasi Nusantara</span>
+            <span>#PastiBersih &bull; #PastiAman</span>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DETAIL SOP & PREVIEW LAYAR POS                                  -->
+    <!-- ===================================================================== -->
+    <div id="sop-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-sm opacity-0 transition-opacity duration-200"
+        role="dialog" aria-modal="true">
+        <div id="sop-modal-card"
+            class="relative w-full max-w-4xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200">
+
+            <div class="flex items-center justify-between px-5 py-4 bg-slate-50/90 border-b border-slate-200">
+                <div>
+                    <span id="modal-badge" class="text-xs font-semibold text-brand-blue">Tahap 01</span>
+                    <h3 id="modal-title" class="text-base sm:text-lg font-bold text-brand-dark mt-0.5">Judul Tahap</h3>
+                </div>
+                <button id="close-modal"
+                    class="p-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-brand-dark transition cursor-pointer"
+                    aria-label="Tutup">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 max-h-[82vh] overflow-y-auto modal-scroll">
+                <div
+                    class="lg:col-span-6 bg-slate-100/80 p-4 sm:p-6 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+                    <div id="modal-preview"
+                        class="rounded-xl border border-slate-200 shadow-sm bg-white overflow-hidden"></div>
+                    <p class="text-[11px] text-slate-400 mt-3 text-center">
+                        Preview layar aplikasi POS Fleffy &bull; Gunakan tombol panah untuk berpindah tahap
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-white">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400">Standar Operasional</span>
+                            <p id="modal-desc" class="text-xs sm:text-[13px] text-brand-muted mt-1 leading-relaxed"></p>
+                        </div>
+
+                        <div class="rounded-xl bg-brand-blueSoft/70 border border-brand-blue/15 p-3.5">
+                            <span class="text-xs font-semibold text-brand-blue block">Kontrol Keuangan &amp; Audit
+                                POS</span>
+                            <p id="modal-finance" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-semibold text-brand-dark">Checklist Wajib Lapangan:</span>
+                            <ul id="modal-checklist" class="mt-2 space-y-2 text-xs text-slate-600"></ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button id="prev-step-btn"
+                            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition cursor-pointer">
+                            &larr; Sebelumnya
+                        </button>
+                        <span id="modal-pic" class="text-xs font-medium text-slate-500">PJ: Admin</span>
+                        <button id="next-step-btn"
+                            class="px-3.5 py-1.5 rounded-lg bg-brand-blue hover:bg-brand-blue/90 text-xs font-medium text-white transition cursor-pointer">
+                            Berikutnya &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
