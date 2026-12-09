@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             badge: "Tahap 01 • Admin / Front Desk",
             title: "Penerimaan Barang, Foto Before & E-Nota",
             pic: "PJ: Admin / CS",
-            description: "Admin menyambut pelanggan, mendiagnosa material serta kerusakan bawaan, lalu menginput seluruh detail order ke aplikasi POS Fleffy agar tidak ada data yang mengandalkan ingatan.",
+            description: "Admin menyambut pelanggan, mendiagnosa material serta kerusakan bawaan, lalu menginput seluruh detail order ke aplikasi sistem internal agar tidak ada data yang mengandalkan ingatan.",
             financeNote: "Wajib menerbitkan nomor E-Nota resmi. Nominal harga, DP/Lunas, sisa tagihan, dan metode bayar (Cash, QRIS, Transfer) langsung tercatat. Dilarang membuat nota kosong.",
             checklist: [
                 "Catat nama customer, nomor WhatsApp aktif, brand, jenis, warna & ukuran barang.",
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "Pasang tag identitas sesuai nomor nota (format folder: NOMOR NOTA – NAMA – JENIS).",
                 "Lepas tali sepatu dan simpan pada wadah terlabel agar tidak hilang saat pencucian.",
                 "Pisahkan barang antar-outlet pada rak/keranjang yang berbeda.",
-                "Ubah status di POS Fleffy menjadi 'Data Lengkap' → 'Menunggu Dikerjakan'."
+                "Ubah status di POS sistem internal menjadi 'Data Lengkap' → 'Menunggu Dikerjakan'."
             ]
         },
         "03": {
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
             financeNote: "Sebelum barang diserahkan, Admin wajib memverifikasi status pembayaran LUNAS di POS. Untuk pengiriman COD, kurir Helper wajib menyetor uang dan bukti serah terima.",
             checklist: [
                 "Kemas sepatu/item lengkap dengan parfum, silica gel, dan kemasan beridentitas ACFA.",
-                "Hubungi pelanggan sesuai daftar status 'Selesai' di Fleffy & catat hasil follow-up.",
+                "Hubungi pelanggan sesuai daftar status 'Selesai' di sistem internal & catat hasil follow-up.",
                 "Verifikasi pelunasan sisa tagihan (Tunai/QRIS/Transfer) saat pengambilan/pengantaran.",
                 "Perbarui status di POS menjadi 'Sudah Diambil'."
             ]
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const [n1, n2, n3, n4, n5, n6] = nodes;
 
-        // 1. Garis Alur Utama Vertikal Lurus di Kolom POS Fleffy (01 -> 02 -> 03 -> 04 -> 05 -> 06)
+        // 1. Garis Alur Utama Vertikal Lurus di Kolom sistem internal (01 -> 02 -> 03 -> 04 -> 05 -> 06)
         const vPath = (fromNode, toNode) => `M ${fromNode.cx} ${fromNode.bottom + 4} L ${toNode.cx} ${toNode.top - 7}`;
 
         const mainEdges = [
@@ -439,18 +439,186 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('prev-step-btn').addEventListener('click', () => navigateModalStep(-1));
     document.getElementById('next-step-btn').addEventListener('click', () => navigateModalStep(1));
 
+    /**
+     * UPDATE PROGRESS BAR & HIGHLIGHT TAHAP AKTIF SAAT SCROLL
+     */
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const stageElements = stepOrder.map(s => document.getElementById(`stage-${s}`)).filter(Boolean);
+
+    function updateScrollProgressAndActiveStage() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+        if (progressBar) {
+            progressBar.style.transform = `scaleX(${progress})`;
+        }
+
+        if (window.innerWidth < 1024 || stageElements.length === 0) return;
+
+        const focusY = window.innerHeight * 0.45;
+        let closestStage = null;
+        let closestDist = Infinity;
+
+        stageElements.forEach(stage => {
+            const rect = stage.getBoundingClientRect();
+            const stageCenter = rect.top + rect.height / 2;
+            const dist = Math.abs(stageCenter - focusY);
+            if (rect.bottom > 80 && rect.top < window.innerHeight - 80 && dist < closestDist) {
+                closestDist = dist;
+                closestStage = stage;
+            }
+        });
+
+        stageElements.forEach(stage => {
+            stage.classList.toggle('is-active-stage', stage === closestStage);
+        });
+    }
+
+    /**
+     * ANIMASI 4: SMOOTH MOMENTUM SCROLL KHUSUS DESKTOP (60-144Hz FRIENDLY)
+     */
+    function initDesktopSmoothScroll() {
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        if (prefersReducedMotion || !finePointer) return;
+
+        let currentScroll = window.scrollY;
+        let targetScroll = window.scrollY;
+        let rafId = null;
+        let lastFrameTime = 0;
+        let isAnimating = false;
+
+        const isDesktopMode = () => window.innerWidth >= 1024;
+
+        function syncHtmlScrollBehavior() {
+            document.documentElement.style.scrollBehavior = isDesktopMode() ? 'auto' : '';
+        }
+
+        function getMaxScroll() {
+            return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function animateScroll(now) {
+            if (!isDesktopMode()) {
+                isAnimating = false;
+                rafId = null;
+                return;
+            }
+
+            const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+            lastFrameTime = now;
+
+            // Interpolasi eksponensial agar kehalusan identik di semua refresh rate layar
+            const factor = 1 - Math.exp(-9.5 * dt);
+            currentScroll += (targetScroll - currentScroll) * factor;
+
+            if (Math.abs(targetScroll - currentScroll) < 0.45) {
+                currentScroll = targetScroll;
+                window.scrollTo(0, currentScroll);
+                updateScrollStrokeReveal();
+                updateScrollProgressAndActiveStage();
+                isAnimating = false;
+                rafId = null;
+                lastFrameTime = 0;
+                return;
+            }
+
+            window.scrollTo(0, currentScroll);
+            updateScrollStrokeReveal();
+            updateScrollProgressAndActiveStage();
+            rafId = requestAnimationFrame(animateScroll);
+        }
+
+        function startAnimation() {
+            if (!isAnimating) {
+                isAnimating = true;
+                lastFrameTime = performance.now();
+                rafId = requestAnimationFrame(animateScroll);
+            }
+        }
+
+        syncHtmlScrollBehavior();
+
+        window.addEventListener('wheel', (e) => {
+            if (!isDesktopMode() || e.ctrlKey || e.metaKey) return;
+            if (!modal.classList.contains('hidden')) return;
+
+            e.preventDefault();
+
+            let delta = e.deltaY;
+            if (e.deltaMode === 1) delta *= 36;
+            else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
+
+            if (!isAnimating) {
+                currentScroll = window.scrollY;
+                targetScroll = window.scrollY;
+            }
+
+            targetScroll = Math.max(0, Math.min(getMaxScroll(), targetScroll + delta));
+            startAnimation();
+        }, { passive: false });
+
+        // Sinkronkan posisi bila user memakai scrollbar, keyboard, atau anchor
+        window.addEventListener('scroll', () => {
+            if (!isAnimating) {
+                currentScroll = window.scrollY;
+                targetScroll = window.scrollY;
+            }
+            updateScrollStrokeReveal();
+            updateScrollProgressAndActiveStage();
+        }, { passive: true });
+
+        // Smooth scroll saat klik navigasi atau kartu tahap di desktop
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (!isDesktopMode()) return;
+                const href = link.getAttribute('href');
+                if (!href) return;
+
+                let destY = 0;
+                if (href !== '#') {
+                    const targetEl = document.querySelector(href);
+                    if (!targetEl) return;
+                    const rect = targetEl.getBoundingClientRect();
+                    destY = Math.max(0, Math.min(getMaxScroll(), window.scrollY + rect.top - 96));
+                }
+
+                e.preventDefault();
+                currentScroll = window.scrollY;
+                targetScroll = destY;
+                startAnimation();
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            syncHtmlScrollBehavior();
+            targetScroll = Math.min(targetScroll, getMaxScroll());
+            currentScroll = window.scrollY;
+            if (!isDesktopMode() && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+                isAnimating = false;
+            }
+        });
+    }
+
     // Lifecycle Listeners
     window.addEventListener('load', () => {
         initRevealObserver();
         buildWireflowGeometry();
-        setTimeout(buildWireflowGeometry, 350);
+        updateScrollProgressAndActiveStage();
+        initDesktopSmoothScroll();
+        setTimeout(() => {
+            buildWireflowGeometry();
+            updateScrollProgressAndActiveStage();
+        }, 350);
     });
-
-    window.addEventListener('scroll', updateScrollStrokeReveal, { passive: true });
 
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(buildWireflowGeometry, 120);
+        resizeTimer = setTimeout(() => {
+            buildWireflowGeometry();
+            updateScrollProgressAndActiveStage();
+        }, 120);
     });
 });

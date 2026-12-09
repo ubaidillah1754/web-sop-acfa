@@ -47,19 +47,55 @@ body {
     transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* Animasi Kemunculan Bertahap tanpa Menggeser Koordinat Vertikal SVG */
+/* Animasi Kemunculan Bertahap yang Halus saat Scroll (Tanpa Menggeser Posisi SVG) */
 .reveal-item {
     opacity: 0;
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.985);
+    filter: blur(4px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform, filter;
 }
 
 .reveal-item.is-visible {
     opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
 }
 
-/* Garis SVG Tergambar Bertahap Saat Discroll */
+/* Stagger halus pada kartu SOP kanan di desktop */
+@media (min-width: 1024px) {
+    .reveal-item .sop-card {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+    }
+
+    .reveal-item.is-visible .sop-card {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .is-active-stage .sop-card {
+        border-color: rgba(11, 78, 162, 0.32);
+        box-shadow: 0 18px 36px -14px rgba(11, 78, 162, 0.12);
+    }
+}
+
+/* Garis SVG Tergambar Real-time Mengikuti Smooth Scroll */
 .wire-stroke {
-    transition: stroke-dashoffset 0.15s linear;
+    transition: none;
+}
+
+/* Progress Bar Halus di Bagian Paling Atas Layar */
+#scroll-progress-bar {
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
 }
 
 /* Animasi Titik Aliran Barang & Transaksi */
@@ -84,14 +120,17 @@ body {
 
 /* Hormati Pengaturan Reduce Motion Pengguna */
 @media (prefers-reduced-motion: reduce) {
-    .reveal-item {
+    .reveal-item,
+    .reveal-item .sop-card {
         opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
         transition: none !important;
     }
     .app-frame, .sop-card, .doc-artifact {
         transition: none !important;
     }
-    .flow-pulse {
+    .flow-pulse, #scroll-progress-bar {
         display: none !important;
     }
 }
